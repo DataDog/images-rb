@@ -211,6 +211,7 @@ jobs:
             --output=type=image,push=true \
             --build-arg REPRO_RUN_STAMP=${{ steps.vars.outputs.REPRO_RUN_STAMP }} \
             --build-arg SOURCE_DATE_EPOCH=${{ steps.vars.outputs.SOURCE_DATE_EPOCH }} \
+            --build-arg BUILDKIT_DOCKERFILE_CHECK=error=true \
             --build-arg BUILDKIT_INLINE_CACHE=1 \
             --platform linux/${{ matrix.arch }} \
             -f ${{ steps.vars.outputs.DOCKERFILE }} \
@@ -232,6 +233,7 @@ jobs:
             --load \
             --build-arg REPRO_RUN_STAMP=${{ steps.vars.outputs.REPRO_RUN_STAMP }} \
             --build-arg SOURCE_DATE_EPOCH=${{ steps.vars.outputs.SOURCE_DATE_EPOCH }} \
+            --build-arg BUILDKIT_DOCKERFILE_CHECK=error=true \
             --build-arg BUILDKIT_INLINE_CACHE=1 \
             --platform linux/${{ matrix.arch }} \
             -f ${{ steps.vars.outputs.DOCKERFILE }} \

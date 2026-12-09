@@ -290,7 +290,7 @@ namespace :docker do
 
       cache_from = [tag, target[:aliasing]].compact.uniq.map { |cache_tag| "--cache-from=type=registry,ref=#{image}:#{cache_tag}" }.join(" ")
 
-      sh "docker buildx build --platform #{platforms.join(",")} #{cache_from} --output=type=image,push=#{push} --build-arg REPRO_RUN_STAMP=#{repro_run_stamp} --build-arg SOURCE_DATE_EPOCH=#{source_date_epoch} --build-arg BUILDKIT_INLINE_CACHE=1 -f #{dockerfile} -t #{image}:#{tag} #{context}"
+      sh "docker buildx build --platform #{platforms.join(",")} #{cache_from} --output=type=image,push=#{push} --build-arg REPRO_RUN_STAMP=#{repro_run_stamp} --build-arg SOURCE_DATE_EPOCH=#{source_date_epoch} --build-arg BUILDKIT_DOCKERFILE_CHECK=error=true --build-arg BUILDKIT_INLINE_CACHE=1 -f #{dockerfile} -t #{image}:#{tag} #{context}"
     end
   end
 
