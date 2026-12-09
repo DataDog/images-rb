@@ -53,13 +53,16 @@ jobs:
 
       # A manual dispatch can be run against any ref at any time, including
       # before Main has built and published an image for that commit.
+      #
+      # Filter on status locally: the API's `status` filter lags behind re-run
+      # attempts, omitting a run for tens of minutes after a retry succeeds.
       - name: Verify image was published for this commit
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ steps.inputs.outputs.commit }}
         run: |
-          conclusion=$(gh api "repos/${{ github.repository }}/actions/runs?head_sha=$COMMIT&status=completed" \
-            --jq '[.workflow_runs[] | select(.name == "Main")] | sort_by(.run_started_at) | last | .conclusion // "none"')
+          conclusion=$(gh api "repos/${{ github.repository }}/actions/workflows/main.yml/runs?head_sha=$COMMIT" \
+            --jq '[.workflow_runs[] | select(.status == "completed")] | sort_by(.run_started_at) | last | .conclusion // "none"')
           if [ "$conclusion" != "success" ]; then
             echo "::error::No successful Main run found for commit $COMMIT (found: $conclusion). The image for this commit may not be published yet."
             exit 1
