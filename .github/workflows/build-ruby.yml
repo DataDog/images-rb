@@ -306,7 +306,7 @@ jobs:
       engine: ${{ matrix.engine }}
       version: ${{ matrix.version }}
       libc: ${{ matrix.libc }}
-      variant: ${{ matrix.variant || '' }}
+      variant: ${{ matrix.variant || matrix.libc }}
       compiler: ${{ matrix.compiler || '' }}
       sanitizer: ${{ matrix.sanitizer || '' }}
       arch: ${{ toJSON(matrix.arch) }}

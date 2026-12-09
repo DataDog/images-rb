@@ -15,10 +15,10 @@ on:
         required: true
         type: string
       variant:
-        description: Dockerfile and tag variant, defaults to libc
+        description: Dockerfile and tag variant, such as asan; defaults to libc
         required: false
         type: string
-        default: ""
+        default: ${{ inputs.libc }}
       compiler:
         description: Compiler identity for tests, defaults to dockerfile_suffix
         required: false
@@ -58,7 +58,7 @@ env:
 
 jobs:
   alias:
-    name: Alias (${{ inputs.engine }}:${{ inputs.version }}-${{ inputs.variant || inputs.libc }}${{ inputs.tag_suffix }})
+    name: Alias (${{ inputs.engine }}:${{ inputs.version }}-${{ inputs.variant }}${{ inputs.tag_suffix }})
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -73,8 +73,8 @@ jobs:
       - name: Derive alias tags
         id: aliases
         env:
-          DOCKERFILE: src/engines/${{ inputs.engine }}/${{ inputs.version }}/Dockerfile.${{ inputs.variant || inputs.libc }}${{ inputs.dockerfile_suffix }}
-          RELEASE_TAG: ${{ inputs.version }}-${{ inputs.variant || inputs.libc }}${{ inputs.tag_suffix }}
+          DOCKERFILE: src/engines/${{ inputs.engine }}/${{ inputs.version }}/Dockerfile.${{ inputs.variant }}${{ inputs.dockerfile_suffix }}
+          RELEASE_TAG: ${{ inputs.version }}-${{ inputs.variant }}${{ inputs.tag_suffix }}
         run: |
           strip_tags=()
           append_tags=()
@@ -111,7 +111,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    name: Build (${{ inputs.engine }}:${{ inputs.version }}-${{ inputs.variant || inputs.libc }}${{ inputs.tag_suffix }}, ${{ matrix.arch }})
+    name: Build (${{ inputs.engine }}:${{ inputs.version }}-${{ inputs.variant }}${{ inputs.tag_suffix }}, ${{ matrix.arch }})
     steps:
       - name: Set up Docker
         uses: crazy-max/ghaction-setup-docker@3f1ab1ab0e29231562e4db4ca600c1a49653bac6 # v5.7.0
@@ -157,10 +157,10 @@ jobs:
         run: |
           echo "SRC=src/engines/${{ inputs.engine }}/${{ inputs.version }}" >> $GITHUB_OUTPUT
           echo "IMAGE=${{ env.REGISTRY }}/${{ env.REPO }}/engines/${{ inputs.engine }}" >> $GITHUB_OUTPUT
-          echo "DOCKERFILE=src/engines/${{ inputs.engine }}/${{ inputs.version }}/Dockerfile.${{ inputs.variant || inputs.libc }}${{ inputs.dockerfile_suffix }}" >> $GITHUB_OUTPUT
+          echo "DOCKERFILE=src/engines/${{ inputs.engine }}/${{ inputs.version }}/Dockerfile.${{ inputs.variant }}${{ inputs.dockerfile_suffix }}" >> $GITHUB_OUTPUT
 
           # Base tags (without tag_suffix, for cache keys and --build-context)
-          BASE_RELEASE_TAG="${{ inputs.version }}-${{ inputs.variant || inputs.libc }}"
+          BASE_RELEASE_TAG="${{ inputs.version }}-${{ inputs.variant }}"
           BASE_COMMIT_TAG="${BASE_RELEASE_TAG}-g${{ github.sha }}"
           BASE_RUNID_TAG="${BASE_RELEASE_TAG}-gha${{ github.run_id }}-g${{ github.sha }}"
           echo "BASE_RELEASE_TAG=${BASE_RELEASE_TAG}" >> $GITHUB_OUTPUT
@@ -294,7 +294,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       packages: write
-    name: Join (${{ inputs.engine }}:${{ inputs.version }}-${{ inputs.variant || inputs.libc }}${{ inputs.tag_suffix }}) [${{ join(fromJSON(inputs.arch), ', ') }}]
+    name: Join (${{ inputs.engine }}:${{ inputs.version }}-${{ inputs.variant }}${{ inputs.tag_suffix }}) [${{ join(fromJSON(inputs.arch), ', ') }}]
     steps:
       - name: Set up Docker
         uses: crazy-max/ghaction-setup-docker@3f1ab1ab0e29231562e4db4ca600c1a49653bac6 # v5.7.0
@@ -305,7 +305,7 @@ jobs:
         id: vars
         run: |
           echo "IMAGE=${{ env.REGISTRY }}/${{ env.REPO }}/engines/${{ inputs.engine }}" >> $GITHUB_OUTPUT
-          BASE_RELEASE_TAG="${{ inputs.version }}-${{ inputs.variant || inputs.libc }}"
+          BASE_RELEASE_TAG="${{ inputs.version }}-${{ inputs.variant }}"
           RELEASE_TAG="${BASE_RELEASE_TAG}${{ inputs.tag_suffix }}"
           COMMIT_TAG="${RELEASE_TAG}-g${{ github.sha }}"
           RUNID_TAG="${RELEASE_TAG}-gha${{ github.run_id }}-g${{ github.sha }}"
