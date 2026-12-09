@@ -98,7 +98,8 @@ CC=clang ./Configure \
     -fsanitize=address -fno-omit-frame-pointer -g -O3 \
     -Wl,-rpath,/opt/asan/lib
 make -j "$(nproc)"
-make install_dev
+# install_dev omits provider modules, such as legacy.so, which Debian ships.
+make install_dev install_modules
 rm /opt/asan/lib/*.a
 
 cd /

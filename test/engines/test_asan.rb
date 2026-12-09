@@ -83,6 +83,7 @@ class TestAsan < Minitest::Test
 
       abort "YAML round trip failed" unless Psych.safe_load(Psych.dump({"asan" => true}))["asan"]
       abort "OpenSSL digest failed" unless OpenSSL::Digest::SHA256.hexdigest("asan").size == 64
+      OpenSSL::Provider.load("legacy")
       store = OpenSSL::X509::Store.new
       store.set_default_paths
       roots = File.read("/etc/ssl/certs/ca-certificates.crt").scan(/-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----/m)
