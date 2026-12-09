@@ -35,13 +35,13 @@ For each image:
 untouched when nothing changed.
 
 The **Refresh Mirrors** workflow runs the same refresh when dispatched on
-`main` and uploads the lock as an artifact. Adopt it through a normal PR.
+`main`, and archives the lock as an artifact. When the lock changes, it opens
+or refreshes a PR on `automation/update-mirrors` listing the changed digests.
+It uses `dd-octo-sts` with the `self.update-mirrors` trust policy, so the PR
+triggers CI. As for engine updates, manual commits on that branch stop
+further updates until reconciled, and nothing is merged automatically.
 
-## Bootstrap
-
-1. Merge, then grant the workflow write access to the mirror packages and
-   consumers read access. Retain old digests as long as old commits must build.
-2. Dispatch the workflow and review the first lock.
+Keep mirrored digests as long as old commits must build.
 
 ## Next
 
