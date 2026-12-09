@@ -34,7 +34,7 @@ gpgcheck=0
 enabled=0
 EOF
 
-# Add SCL repository for devtoolset
+# Add SCL repositories for devtoolset and httpd24-libcurl
 cat <<EOF > /etc/yum.repos.d/CentOS-SCLo-scl-rh.repo
 [centos-sclo-rh]
 name=CentOS-\$releasever - SCLo rh
@@ -94,7 +94,65 @@ localedef -v -c -i en_US -f UTF-8 en_US.UTF-8 || true
 test "$(LC_ALL=en_US.UTF-8 locale charmap)" = UTF-8
 SHELL
 
-RUN yum install -y curl gettext file zip unzip git
+RUN yum install -y curl gettext file zip unzip less openssh-clients
+
+# CentOS 7's Git 1.8.3 lacks `git -C`, which Bundler 4 relies on. Git has
+# required libcurl 7.61 since 2.48, which CentOS 7 only ships as SCL's
+# httpd24-libcurl.
+RUN <<SHELL
+set -eux
+
+# Preserve runtime libraries across the build transaction rollback.
+yum install -y httpd24-libcurl zlib
+
+yum_checkpoint=$(yum history list all 2>/dev/null | awk '$1 ~ /^[0-9]+$/ {print $1; exit}')
+
+yum install -y gcc make zlib-devel httpd24-libcurl-devel
+
+GIT_VERSION='2.56.1'
+GIT_SHA256='f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f'
+
+curl -L -o git.tar.xz "https://mirrors.edge.kernel.org/pub/software/scm/git/git-${GIT_VERSION}.tar.xz"
+echo "$GIT_SHA256 *git.tar.xz" | sha256sum --check --strict
+mkdir -p /usr/src/git
+tar -xJf git.tar.xz -C /usr/src/git --strip-components=1
+rm git.tar.xz
+
+cd /usr/src/git
+
+curl_dir=/opt/rh/httpd24/root/usr
+cat <<EOF > config.mak
+prefix = /usr/local
+# gcc 4.8 defaults to C89; Git only adds -std=c99 when the build host's
+# kernel release looks like el7.
+CFLAGS = -O2 -std=gnu99
+# glibc 2.17 predates getrandom(); use /dev/urandom.
+CSPRNG_METHOD =
+CURL_CONFIG = ${curl_dir}/bin/curl-config
+CURL_LDFLAGS = -L${curl_dir}/lib64 -Wl,-rpath,${curl_dir}/lib64 -lcurl
+# Rust is optional until Git 3.0.
+NO_RUST = YesPlease
+# Leave out OpenSSL, dumb HTTP push, translations, and script-based tools.
+NO_OPENSSL = YesPlease
+NO_EXPAT = YesPlease
+NO_GETTEXT = YesPlease
+NO_PERL = YesPlease
+NO_PYTHON = YesPlease
+NO_TCLTK = YesPlease
+EOF
+
+make -j "$(nproc)"
+make install
+
+cd /
+rm -r /usr/src/git
+
+git --version
+
+yum -y history rollback "${yum_checkpoint}"
+# Keep repository metadata for later builds.
+yum clean packages
+SHELL
 
 # Skip installing gem documentation
 COPY <<GEMRC /usr/local/etc/gemrc
