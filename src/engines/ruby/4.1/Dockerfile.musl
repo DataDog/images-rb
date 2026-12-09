@@ -36,8 +36,8 @@ GEMRC
 
 ENV LANG="en_US.UTF-8"                                                                      \
     RUBY_MAJOR="4.1"                                                                        \
-    RUBY_VERSION="4.1.0-preview1"                                                           \
-    RUBY_DOWNLOAD_SHA256="b81f20bf2bc72aa360785eb77ffa0c9f15343ac7316637fbf347500fc3e2e3a8"
+    RUBY_VERSION="4.1.0-preview2"                                                           \
+    RUBY_DOWNLOAD_SHA256="bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a"
 
 RUN <<SHELL
 set -eux
