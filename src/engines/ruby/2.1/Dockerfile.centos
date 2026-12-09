@@ -64,13 +64,13 @@ SHELL
 # Of course it only works when caching data is available: two independent
 # builds with the same value and no cache shared would produce different
 # results.
-ARG REPRO_RUN_KEY=0
+ARG REPRO_RUN_STAMP=0
 
 # `yum` db fetching is uncontrolled and fetches whatever is today's index.
 # For the sake of reproducibility subsequent steps (including in dependent
 # images) should not perform `yum` db cache updates, instead this base image
-# should be updated by changing the `REPRO_RUN_KEY`.
-RUN true "${REPRO_RUN_KEY}" && yum makecache -y
+# should be updated by changing the `REPRO_RUN_STAMP`.
+RUN true "${REPRO_RUN_STAMP}" && yum makecache -y
 
 # localedef has been forcefully removed by:
 # rm -rf "$target"/usr/{{lib,share}/locale,{lib,lib64}/gconv,bin/localedef,sbin/build-locale-archive}

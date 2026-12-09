@@ -20,13 +20,13 @@ FROM public.ecr.aws/docker/library/alpine:3.23
 # Of course it only works when caching data is available: two independent
 # builds with the same value and no cache shared would produce different
 # results.
-ARG REPRO_RUN_KEY=0
+ARG REPRO_RUN_STAMP=0
 
 # `apk update` is uncontrolled and fetches whatever is today's index.
 # For the sake of reproducibility subsequent steps (including in dependent
 # images) should not do `apk update`, instead this base image should be
-# updated by changing the `REPRO_RUN_KEY`.
-RUN true "${REPRO_RUN_KEY}" && apk update
+# updated by changing the `REPRO_RUN_STAMP`.
+RUN true "${REPRO_RUN_STAMP}" && apk update
 
 # Skip installing gem documentation
 COPY <<GEMRC /usr/local/etc/gemrc

@@ -2,13 +2,13 @@
 
 FROM public.ecr.aws/docker/library/debian:13
 
-ARG REPRO_RUN_KEY=0
+ARG REPRO_RUN_STAMP=0
 
 # Disable retries until APT is patched against CVE-2026-109518.
 RUN echo 'Acquire::Retries "0";' > /etc/apt/apt.conf.d/80-retries
 
-# Retain the package index for compiler layers; refresh it through REPRO_RUN_KEY.
-RUN true "${REPRO_RUN_KEY}" && \
+# Retain the package index for compiler layers; refresh it through REPRO_RUN_STAMP.
+RUN true "${REPRO_RUN_STAMP}" && \
     apt-get update && \
     apt-get install -y ca-certificates --no-install-recommends && \
     find /etc/apt -type f \( -name '*.list' -o -name '*.sources' \) \
