@@ -28,7 +28,7 @@ For each image:
 
 1. Resolve the source tag to a digest, once.
 2. Copy the whole index by that digest with `skopeo copy --all --preserve-digests`,
-   tagged `sha256-<hex>` in the mirror. Such a tag never moves.
+   tagged `mirror-sha256-<hex>` in the mirror. Such a tag never moves.
 3. Verify every manifest and config digest, and the required platforms,
    upstream and in the mirror.
 

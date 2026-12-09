@@ -19,8 +19,9 @@ module ImagesMirror
         upstream = "#{Reference.repository(entry.fetch("source"))}@#{sha}"
         mirror = "#{entry.fetch("mirror")}@#{sha}"
         unless check
-          # Content-addressed retention tags never move on a later refresh.
-          @registry.copy(upstream, "#{entry.fetch("mirror")}:#{sha.tr(":", "-")}")
+          # Content-addressed retention tags never move on a later refresh. The
+          # prefix avoids the bare `sha256-<hex>` OCI referrers tag schema.
+          @registry.copy(upstream, "#{entry.fetch("mirror")}:mirror-#{sha.tr(":", "-")}")
           destination = @registry.snapshot(mirror, entry.fetch("platforms"))
           raise Error, "Mirror differs from upstream: #{ref}" unless source == destination
         end

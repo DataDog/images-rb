@@ -125,7 +125,7 @@ module ImagesMirror
       refresh
 
       assert_equal 1, @registry.reads.count { |ref, _| ref == @source }
-      assert_equal [["#{@repository}@#{@sha}", "#{@mirror}:#{@sha.tr(":", "-")}"]], @registry.copies
+      assert_equal [["#{@repository}@#{@sha}", "#{@mirror}:mirror-#{@sha.tr(":", "-")}"]], @registry.copies
     end
 
     def test_lock_records_immutable_inputs_and_extra_platforms
