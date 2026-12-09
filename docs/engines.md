@@ -15,8 +15,8 @@ portability fixes.
 
 ## AddressSanitizer
 
-CRuby 3.4 has an ASan build for `x86_64` and `aarch64`. These tags identify
-the same glibc-based image:
+CRuby 3.4, 4.0, and 4.1 have ASan builds for `x86_64` and `aarch64`. For each
+series, these tags identify the same glibc-based image, shown here for 3.4:
 
 - `3.4-asan`
 - `3.4-asan-clang`
@@ -24,9 +24,11 @@ the same glibc-based image:
 - `3.4-asan-gnu-clang`
 
 `Dockerfile.asan` builds Ruby, OpenSSL, and libyaml with Clang 19 and ASan.
+YJIT is enabled in every series, and ZJIT from Ruby 4.0, as in the other GNU
+images.
 The image retains Clang, native-extension build dependencies, debug information,
 and `llvm-symbolizer`. Use a `-clang` alias to depend explicitly on the compiler.
-Other system libraries and YJIT-generated code are not ASan-instrumented.
+Other system libraries and JIT-generated code are not ASan-instrumented.
 M:N threading is disabled following [CRuby's ASan guidance][ruby-asan].
 
 Ruby's build configuration passes instrumentation flags to `mkmf` extensions.
