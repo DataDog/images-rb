@@ -1,4 +1,3 @@
-# platforms: linux/x86_64
 # strip-tags: gnu
 
 # Debian 11 (bullseye)
@@ -82,6 +81,7 @@ apt-get install -y \
     g++ \
     make \
     autoconf \
+    autotools-dev \
     bison \
     patch \
     libc6-dev \
@@ -148,6 +148,31 @@ cd /usr/src/ruby
 } > file.c.new
 mv file.c.new file.c
 
+# The bundled GNU configuration scripts predate AArch64.
+cp /usr/share/misc/config.guess /usr/share/misc/config.sub tool/
+
+# Backport Ruby 2.1's receiver-local library-directory lookup for extconf.rb.
+patch -p1 <<'PATCH'
+--- a/lib/mkmf.rb
++++ b/lib/mkmf.rb
+@@ -1672,1 +1672,1 @@
+-    $arg_config.last[1] ||= "${#{target}-dir}/#{@libdir_basename}"
++    $arg_config.last[1] ||= "${#{target}-dir}/#{_libdir_basename}"
+@@ -1689,1 +1689,1 @@
+-      ldirs.concat(defaults.collect {|d| "#{d}/#{@libdir_basename}"})
++      ldirs.concat(defaults.collect {|d| "#{d}/#{_libdir_basename}"})
+@@ -2375,2 +2375,0 @@
+-    @libdir_basename = config["libdir"] && config["libdir"][/\A\$\(exec_prefix\)\/(.*)/, 1] or "lib"
+-
+@@ -2401,1 +2399,6 @@
++  def _libdir_basename
++    @libdir_basename ||= config_string("libdir") {|name| name[/\A\$\(exec_prefix\)\/(.*)/, 1]} || "lib"
++  end
++  private :_libdir_basename
++
+   def MAIN_DOES_NOTHING(*refs)
+PATCH
+
 autoconf
 
 gnuArch="$(gcc -dumpmachine)"
@@ -180,7 +205,7 @@ bundle --version
 # -dev packages and apt has no way to know that Ruby needs them at runtime.
 compiler_packages="$(dpkg-query -W -f='${Package}\n' | grep -E '^(gcc|g\+\+|cpp)(-[0-9]+)?(-[a-z0-9-]+-linux-gnu)?$')"
 apt-get purge -y \
-    $compiler_packages make autoconf bison patch build-essential xz-utils \
+    $compiler_packages make autoconf autotools-dev bison patch build-essential xz-utils \
     libc6-dev zlib1g-dev libyaml-dev libgdbm-dev libreadline-dev \
     libncurses5-dev libncurses-dev libffi-dev libssl-dev
 SHELL
