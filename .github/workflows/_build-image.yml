@@ -15,10 +15,9 @@ on:
         required: true
         type: string
       variant:
-        description: Dockerfile and tag variant, such as asan; defaults to libc
-        required: false
+        description: Dockerfile and tag variant, such as asan; usually the libc
+        required: true
         type: string
-        default: ${{ inputs.libc }}
       compiler:
         description: Compiler identity for tests, defaults to dockerfile_suffix
         required: false
@@ -37,7 +36,7 @@ on:
         type: boolean
         default: false
       # For building variant Dockerfiles (e.g. .gcc, .clang)
-      # Variant defaults to libc (gnu, musl, centos).
+      # Variant is usually the libc (gnu, musl, centos); callers pass it explicitly.
       # Dockerfile used: Dockerfile.{variant}{dockerfile_suffix}
       # Tags produced:
       #   RUNID_TAG:   {version}-{variant}{tag_suffix}-gha{run_id}-g{sha}  (per-run, unique)
