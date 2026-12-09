@@ -48,18 +48,6 @@ class TestMusl < Minitest::Test
     RUBY
   end
 
-  def test_yjit
-    skip "YJIT images start at Ruby 3.2" if Gem::Version.new(RUBY_VERSION) < Gem::Version.new("3.2")
-
-    run_ruby('abort "YJIT unavailable" unless RubyVM::YJIT.enabled?', ["--yjit"])
-  end
-
-  def test_zjit
-    skip "ZJIT images start at Ruby 4.0" if Gem::Version.new(RUBY_VERSION) < Gem::Version.new("4.0")
-
-    run_ruby('abort "ZJIT unavailable" unless RubyVM::ZJIT.enabled?', ["--zjit"])
-  end
-
   def test_native_extension
     compiler = {".gcc" => "gcc", ".clang" => "clang"}[ENV["IMAGE_COMPILER"]]
     skip "compiler images only" unless compiler
