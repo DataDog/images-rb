@@ -5,12 +5,12 @@
 # Debian 13 provides Clang 19 on both supported architectures.
 FROM public.ecr.aws/docker/library/debian:13
 
-ARG REPRO_RUN_KEY=0
+ARG REPRO_RUN_STAMP=0
 
 # Disable retries until APT is patched against CVE-2026-109518.
 RUN echo 'Acquire::Retries "0";' > /etc/apt/apt.conf.d/80-retries
-# Keep the package index tied to the same cache key as the other runtime images.
-RUN true "${REPRO_RUN_KEY}" && \
+# Keep the package index tied to the same stamp as the other runtime images.
+RUN true "${REPRO_RUN_STAMP}" && \
     apt-get update && \
     apt-get install -y ca-certificates --no-install-recommends && \
     find /etc/apt -type f \( -name '*.list' -o -name '*.sources' \) \

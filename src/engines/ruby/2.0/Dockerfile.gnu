@@ -23,7 +23,7 @@ FROM public.ecr.aws/docker/library/debian:11
 # Of course it only works when caching data is available: two independent
 # builds with the same value and no cache shared would produce different
 # results.
-ARG REPRO_RUN_KEY=0
+ARG REPRO_RUN_STAMP=0
 
 # Disable retries before bootstrapping TLS to mitigate CVE-2026-109518.
 # Keep them disabled on bullseye, whose archived APT is unpatched.
@@ -32,14 +32,14 @@ RUN echo 'Acquire::Retries "0";' > /etc/apt/apt.conf.d/80-retries
 # `apt-get update` is uncontrolled and fetches whatever is today's index.
 # For the sake of reproducibility subsequent steps (including in dependent
 # images) should not do `apt-get update`, instead this base image should be
-# updated by changing the `REPRO_RUN_KEY`.
+# updated by changing the `REPRO_RUN_STAMP`.
 #
 # Debian 11 (bullseye) reached EOL: the live and security pools are gone and
 # their Release files are past their Valid-Until. Packages now live on
 # archive.debian.org, the permanent home for EOL releases; point apt there
 # and skip the validity check. The switch persists in the image, so
 # `apt-get install` keeps working in dependent images as well.
-RUN true "${REPRO_RUN_KEY}" && \
+RUN true "${REPRO_RUN_STAMP}" && \
     sed -i 's|deb.debian.org|archive.debian.org|g' /etc/apt/sources.list && \
     echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99no-check-valid-until && \
     apt-get update && \

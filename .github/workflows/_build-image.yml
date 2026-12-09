@@ -133,7 +133,7 @@ jobs:
       #   SRC                = src/engines/{engine}/{version}                   # build context directory
       #   IMAGE              = {registry}/{repo}/engines/{engine}               # image name (without tag)
       #   DOCKERFILE         = SRC/Dockerfile.{variant}{dockerfile_suffix}      # e.g. .../Dockerfile.musl.gcc
-      #   REPRO_RUN_KEY      = contents of .repro_run_key                       # cache-busting key for non-reproducible steps
+      #   REPRO_RUN_STAMP    = contents of .repro_run_stamp                     # cache-busting value for non-reproducible steps
       #   SOURCE_DATE_EPOCH  = 315532800                                        # 1980-01-01 00:00:00 UTC, for reproducible builds
       #
       # Tag derivation:
@@ -174,7 +174,7 @@ jobs:
           echo "COMMIT_TAG=${COMMIT_TAG}" >> $GITHUB_OUTPUT
           echo "RUNID_TAG=${RUNID_TAG}" >> $GITHUB_OUTPUT
 
-          echo "REPRO_RUN_KEY=$(cat .repro_run_key)" >> $GITHUB_OUTPUT
+          echo "REPRO_RUN_STAMP=$(cat .repro_run_stamp)" >> $GITHUB_OUTPUT
           echo "SOURCE_DATE_EPOCH=315532800" >> $GITHUB_OUTPUT # 1980-01-01 00:00:00 UTC
 
       - name: Log in to the Container Registry
@@ -209,7 +209,7 @@ jobs:
             "${cache_from[@]}" \
             "${build_context[@]}" \
             --output=type=image,push=true \
-            --build-arg REPRO_RUN_KEY=${{ steps.vars.outputs.REPRO_RUN_KEY }} \
+            --build-arg REPRO_RUN_STAMP=${{ steps.vars.outputs.REPRO_RUN_STAMP }} \
             --build-arg SOURCE_DATE_EPOCH=${{ steps.vars.outputs.SOURCE_DATE_EPOCH }} \
             --build-arg BUILDKIT_INLINE_CACHE=1 \
             --platform linux/${{ matrix.arch }} \
@@ -230,7 +230,7 @@ jobs:
             "${build_context[@]}" \
             --cache-from=type=registry,ref=${{ steps.vars.outputs.IMAGE }}:${{ steps.vars.outputs.RUNID_TAG }}-${{ matrix.arch }} \
             --load \
-            --build-arg REPRO_RUN_KEY=${{ steps.vars.outputs.REPRO_RUN_KEY }} \
+            --build-arg REPRO_RUN_STAMP=${{ steps.vars.outputs.REPRO_RUN_STAMP }} \
             --build-arg SOURCE_DATE_EPOCH=${{ steps.vars.outputs.SOURCE_DATE_EPOCH }} \
             --build-arg BUILDKIT_INLINE_CACHE=1 \
             --platform linux/${{ matrix.arch }} \

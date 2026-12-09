@@ -23,7 +23,7 @@ FROM eclipse-temurin:22-jammy AS jruby-10.1.3.0-jre22
 # Of course it only works when caching data is available: two independent
 # builds with the same value and no cache shared would produce different
 # results.
-ARG REPRO_RUN_KEY=0
+ARG REPRO_RUN_STAMP=0
 
 # Disable retries until APT is patched against CVE-2026-109518.
 RUN echo 'Acquire::Retries "0";' > /etc/apt/apt.conf.d/80-retries
@@ -31,8 +31,8 @@ RUN echo 'Acquire::Retries "0";' > /etc/apt/apt.conf.d/80-retries
 # `apt-get update` is uncontrolled and fetches whatever is today's index.
 # For the sake of reproducibility subsequent steps (including in dependent
 # images) should not do `apt-get update`, instead this base image should be
-# updated by changing the `REPRO_RUN_KEY`.
-RUN true "${REPRO_RUN_KEY}" && \
+# updated by changing the `REPRO_RUN_STAMP`.
+RUN true "${REPRO_RUN_STAMP}" && \
     apt-get update && \
     apt-get install -y ca-certificates --no-install-recommends && \
     find /etc/apt -type f \( -name '*.list' -o -name '*.sources' \) \

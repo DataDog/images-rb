@@ -1,8 +1,8 @@
 FROM public.ecr.aws/docker/library/alpine:3.23
 
-# Bump the key to refresh package metadata independently of the source pins.
-ARG REPRO_RUN_KEY=0
-RUN true "${REPRO_RUN_KEY}" && apk update
+# Bump the stamp to refresh package metadata independently of the source pins.
+ARG REPRO_RUN_STAMP=0
+RUN true "${REPRO_RUN_STAMP}" && apk update
 
 COPY <<GEMRC /usr/local/etc/gemrc
 install: --no-document
