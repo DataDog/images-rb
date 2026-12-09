@@ -5,6 +5,7 @@ RUN apt-get install -y \
     file \
     make \
     pkg-config \
+    xz-utils \
     libc6-dev \
     libmariadb-dev \
     libmariadb-dev-compat \

@@ -75,4 +75,16 @@ class TestCompiler < Minitest::Test
       assert_predicate($?, :success?, output)
     end
   end
+
+  # Source builds such as Nokogiri's unpack vendored `.tar.xz` archives with
+  # `xzcat`. GNU base images purge xz-utils after building Ruby, so compiler
+  # images must install it again.
+  def test_xz_decompression
+    skip "compiler image" unless [".gcc", ".clang"].include?(ENV["IMAGE_COMPILER"])
+
+    output = `xzcat test/fixtures/xz/smoke.txt.xz 2>&1`
+
+    assert_predicate($?, :success?, output)
+    assert_equal("images-rb\n", output)
+  end
 end
