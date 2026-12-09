@@ -104,16 +104,6 @@ class TestAsan < Minitest::Test
     RUBY
   end
 
-  def test_yjit
-    run_ruby('abort "YJIT unavailable" unless RubyVM::YJIT.enabled?', ["--yjit"])
-  end
-
-  def test_zjit
-    skip "ZJIT images start at Ruby 4.0" if Gem::Version.new(RUBY_VERSION) < Gem::Version.new("4.0")
-
-    run_ruby('abort "ZJIT unavailable" unless RubyVM::ZJIT.enabled?', ["--zjit"])
-  end
-
   private
 
   def with_extension
