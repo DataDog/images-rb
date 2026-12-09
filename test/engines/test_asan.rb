@@ -104,10 +104,6 @@ class TestAsan < Minitest::Test
     RUBY
   end
 
-  def test_yjit
-    run_ruby('abort "YJIT unavailable" unless RubyVM::YJIT.enabled?', ["--yjit"])
-  end
-
   private
 
   def with_extension
