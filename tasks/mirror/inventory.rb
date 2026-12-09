@@ -49,17 +49,20 @@ module ImagesMirror
       data = YAML.safe_load_file(path)
       raise Error, "Unsupported inventory version" unless data.fetch("version") == 1
 
-      @images = data.fetch("images")
-      raise Error, "Empty inventory" unless images.is_a?(Hash) && !images.empty?
+      entries = data.fetch("images")
+      raise Error, "Empty inventory" unless entries.is_a?(Hash) && !entries.empty?
 
-      images.each do |ref, entry|
-        raise Error, "Source changes registry or tag for #{ref}" unless entry.fetch("source") == Reference.canonical(ref)
-        expected = "ghcr.io/datadog/images-rb/mirror/#{Reference.repository(entry.fetch("source"))}"
-        raise Error, "Unexpected mirror destination for #{ref}" unless entry.fetch("mirror") == expected
+      @images = entries.to_h do |ref, entry|
+        raise Error, "Unexpected fields for #{ref}" unless entry.is_a?(Hash) && entry.keys == ["platforms"]
+
         platforms = entry.fetch("platforms")
         unless platforms.is_a?(Array) && !platforms.empty? && platforms.uniq == platforms && (platforms - %w[linux/amd64 linux/arm64]).empty?
           raise Error, "Invalid required platforms for #{ref}"
         end
+
+        source = Reference.canonical(ref)
+        mirror = "ghcr.io/datadog/images-rb/mirror/#{Reference.repository(source)}"
+        [ref, {"source" => source, "mirror" => mirror, "platforms" => platforms}]
       end
     end
 

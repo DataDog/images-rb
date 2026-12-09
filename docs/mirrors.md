@@ -6,12 +6,11 @@ them by digest. Builds do not consume the mirrors yet.
 ## Inventory
 
 `mirror.yml` lists every external `FROM` and `COPY --from` image, keyed by its
-exact Dockerfile reference:
+exact Dockerfile reference, with the `platforms` it must provide.
 
-- `source`: the full upstream reference. It keeps the Dockerfile's registry
-  and tag; only Docker Hub shorthand is expanded.
-- `mirror`: the GHCR repository, named after the upstream host and path.
-- `platforms`: platforms the upstream image must provide.
+The upstream source keeps the Dockerfile's registry and tag; only Docker Hub
+shorthand is expanded. The GHCR mirror is named after the upstream host and
+path. Both are derived, and recorded in `mirror.lock.yml`.
 
 ## Refresh
 

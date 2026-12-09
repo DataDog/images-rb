@@ -61,7 +61,7 @@ module ImagesMirror
       @source = "docker.io/library/alpine:3.23"
       @repository = Reference.repository(@source)
       @mirror = "ghcr.io/datadog/images-rb/mirror/#{@repository}"
-      @entry = {"source" => @source, "mirror" => @mirror, "platforms" => %w[linux/amd64 linux/arm64]}
+      @entry = {"platforms" => %w[linux/amd64 linux/arm64]}
       @registry = MemoryRegistry.new
       @children = [@registry.image(@repository, "amd64"), @registry.image(@repository, "arm64", "v8"), @registry.image(@repository, "386")]
       @sha = @registry.index(@source, @children)
@@ -93,15 +93,14 @@ module ImagesMirror
       assert_equal "docker.io/datadog/agent:latest", Reference.canonical("datadog/agent")
     end
 
-    def test_inventory_rejects_registry_substitution
+    def test_inventory_derives_source_and_mirror_from_reference
+      assert_equal({"source" => @source, "mirror" => @mirror, "platforms" => @entry["platforms"]}, @inventory.images.fetch("alpine:3.23"))
       assert_equal "public.ecr.aws/docker/library/alpine:3.23", Reference.canonical("public.ecr.aws/docker/library/alpine:3.23")
-      @entry["source"] = "public.ecr.aws/docker/library/alpine:3.23"
-
-      assert_raises(Error) { write_inventory }
     end
 
-    def test_inventory_rejects_tag_changes
-      @entry["source"] = "docker.io/library/alpine:latest"
+    # Overriding the derived source could silently substitute another registry or tag.
+    def test_inventory_rejects_extra_fields
+      @entry["source"] = "public.ecr.aws/docker/library/alpine:3.23"
       assert_raises(Error) { write_inventory }
     end
 
@@ -170,7 +169,7 @@ module ImagesMirror
 
     def test_later_failure_cannot_adopt_partial_refresh
       File.write(@path, "adopted lock\n")
-      @inventory.images["alpine:missing-platform"] = @entry.merge("source" => "#{@repository}:missing-platform")
+      @inventory.images["alpine:missing-platform"] = @inventory.images.fetch("alpine:3.23").merge("source" => "#{@repository}:missing-platform")
       @registry.index("#{@repository}:missing-platform", @children.take(1))
 
       assert_raises(Error) { refresh }
