@@ -17,8 +17,11 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
     env:
       BUNDLE_WITHOUT: check:ide
+      BRANCH: automation/update-mirrors
+      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,10 +41,71 @@ jobs:
       - name: Refresh and verify mirrors
         run: nix develop -c bundle exec rake mirror:refresh
 
-      - name: Save candidate lock for review
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - name: Save lock for archival
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: mirror-lock-${{ github.sha }}
           path: mirror.lock.yml
           if-no-files-found: error
           retention-days: 30
+
+      - name: Summarise lock changes
+        id: changes
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          nix develop -c ruby -ryaml - "$RUNNER_TEMP/mirror-update.md" <<'RUBY'
+            digests = ->(yaml) { (YAML.safe_load(yaml) || {}).fetch("images", {}).transform_values { |e| e.fetch("upstream").split("@").last } }
+            old = digests.(`git show HEAD:mirror.lock.yml 2>/dev/null`)
+            new = digests.(File.read("mirror.lock.yml"))
+            changed = new.reject { |ref, digest| old[ref] == digest }
+            removed = old.keys - new.keys
+            File.open(ARGV.fetch(0), "w") do |f|
+              f.puts "Mirrored by #{ENV.fetch("RUN_URL")}.", ""
+              f.puts "| Image | Previous | Mirrored |", "| --- | --- | --- |"
+              changed.each { |ref, digest| f.puts "| `#{ref}` | `#{old.fetch(ref, "none")}` | `#{digest}` |" }
+              removed.each { |ref| f.puts "| `#{ref}` | `#{old.fetch(ref)}` | removed |" }
+            end
+          RUBY
+          cat "$RUNNER_TEMP/mirror-update.md" >> "$GITHUB_STEP_SUMMARY"
+          if test -n "$(git status --porcelain mirror.lock.yml)"; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      # An App token lets the generated push trigger CI on the lock update.
+      - name: Get GitHub token via dd-octo-sts
+        if: steps.changes.outputs.changed == 'true'
+        id: generate-token
+        uses: DataDog/dd-octo-sts-action@c85802a58e202b7e764b5441e4378c76043c8108 # v1.0.5
+        with:
+          scope: DataDog/images-rb
+          policy: self.update-mirrors
+
+      - name: Preserve manual changes on the automation branch
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
+        run: |
+          head=$(gh api "repos/$GH_REPO/git/matching-refs/heads/$BRANCH" \
+            --jq '.[] | select(.ref == "refs/heads/" + env.BRANCH) | .object.sha')
+          if test -n "$head"; then
+            manual=$(gh api --paginate --slurp "repos/$GH_REPO/compare/main...$head?per_page=100" \
+              --jq '[.[].commits[] | select(.author.type != "Bot" or .committer.type != "Bot")] | length')
+            if test "$manual" -ne 0; then
+              echo "Manual commits found on $BRANCH; reconcile the existing PR before updating." >&2
+              exit 1
+            fi
+          fi
+
+      - name: Create pull request
+        if: steps.changes.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          token: ${{ steps.generate-token.outputs.token }}
+          base: main
+          branch: ${{ env.BRANCH }}
+          title: Update base-image mirror lock
+          commit-message: Update base-image mirror lock
+          sign-commits: true
+          body-path: ${{ runner.temp }}/mirror-update.md
+          add-paths: mirror.lock.yml
