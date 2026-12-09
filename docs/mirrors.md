@@ -22,8 +22,9 @@ nix develop -c bundle exec rake mirror:inspect  # verify upstreams, no writes
 nix develop -c bundle exec rake mirror:refresh  # copy and write mirror.lock.yml
 ```
 
-`mirror:refresh` needs GHCR write access and any source registry credentials,
-found through Skopeo's usual lookup, including Docker logins. For each image:
+`mirror:refresh` needs GHCR write access, found through Skopeo's usual
+credential lookup, including Docker logins. Source registries need none.
+For each image:
 
 1. Resolve the source tag to a digest, once.
 2. Copy the whole index by that digest with `skopeo copy --all --preserve-digests`,
@@ -41,16 +42,13 @@ The **Refresh Mirrors** workflow runs the same refresh when dispatched on
 
 1. Merge, then grant the workflow write access to the mirror packages and
    consumers read access. Retain old digests as long as old commits must build.
-2. Set `AWS_ECR_PUBLIC_ROLE_ARN`, as introduced by
-   [#127](https://github.com/DataDog/images-rb/pull/127), for ECR Public pulls.
-3. Dispatch the workflow and review the first lock.
+2. Dispatch the workflow and review the first lock.
 
 ## Next
 
-- Commit the lock and resolve external inputs from it, by digest, in both
-  Rake and CI. Keep the per-run runtime-to-compiler build contexts.
-- Once nothing pulls from ECR Public directly, limit ECR authentication to
-  refresh.
+Commit the lock and resolve external inputs from it, by digest, in both Rake
+and CI. Keep the per-run runtime-to-compiler build contexts. Builds then no
+longer pull from ECR Public or Docker Hub directly.
 
 Mirrors pin base images only. Package repositories and downloads still move,
 so builds are not reproducible yet.

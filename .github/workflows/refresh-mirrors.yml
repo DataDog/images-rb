@@ -17,7 +17,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-      id-token: write
     env:
       BUNDLE_WITHOUT: check:ide
     steps:
@@ -28,28 +27,13 @@ jobs:
       - run: nix develop -c bundle install
       - run: nix develop -c bundle exec rake mirror:check mirror:test
 
-      - name: Check ECR authentication configuration
-        env:
-          ROLE_ARN: ${{ vars.AWS_ECR_PUBLIC_ROLE_ARN }}
-        run: |
-          test -n "$ROLE_ARN"
-          echo "REGISTRY_AUTH_FILE=$RUNNER_TEMP/mirror-auth.json" >> "$GITHUB_ENV"
-
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
-        with:
-          role-to-assume: ${{ vars.AWS_ECR_PUBLIC_ROLE_ARN }}
-          aws-region: us-east-1
-
-      - name: Log in to registries
+      - name: Log in to GHCR
         env:
           GHCR_TOKEN: ${{ github.token }}
           GHCR_USER: ${{ github.actor }}
         run: |
           printf '%s' "$GHCR_TOKEN" |
             nix develop -c skopeo login --username "$GHCR_USER" --password-stdin ghcr.io
-          aws ecr-public get-login-password --region us-east-1 |
-            nix develop -c skopeo login --username AWS --password-stdin public.ecr.aws
 
       - name: Refresh and verify mirrors
         run: nix develop -c bundle exec rake mirror:refresh
@@ -61,7 +45,3 @@ jobs:
           path: mirror.lock.yml
           if-no-files-found: error
           retention-days: 30
-
-      - name: Remove registry credentials
-        if: always()
-        run: rm -f "$RUNNER_TEMP/mirror-auth.json"
