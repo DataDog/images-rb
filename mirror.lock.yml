@@ -1,0 +1,519 @@
+---
+version: 1
+images:
+  public.ecr.aws/docker/library/alpine:3.23:
+    source: public.ecr.aws/docker/library/alpine:3.23
+    upstream: public.ecr.aws/docker/library/alpine@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+    mirror: ghcr.io/datadog/images-rb/mirror/public.ecr.aws/docker/library/alpine@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:e1811e759db73e07a7df4e7c667fe39a90166e5a4c66a3c22eb40bbb1031194a
+      platform: linux/386
+    - digest: sha256:644c1ad8fc45cc581ab1b5ea7ec1bebc9b037fd4801ad697ca124deb3f9c9332
+      platform: linux/amd64
+    - digest: sha256:fe51c49f7aa554ee1f8be0ec3853955d4f97792f1ace4767fc35e3a1a4238c43
+      platform: linux/arm/v6
+    - digest: sha256:a69938a920926e3ddb659f68a1432d1bcda694b411e4352b1e7a16aff20f5f05
+      platform: linux/arm/v7
+    - digest: sha256:5dda816445facf5f7282dc7689a333278834c74265ba25db2e2eb90509e3a9dd
+      platform: linux/arm64
+    - digest: sha256:8f71f3177261ff69106afdb8689edcda0f6a8e0a4908b5fa9e9e594c87b95330
+      platform: linux/ppc64le
+    - digest: sha256:843a1432c85bfc86472f0acbabab595312dfb22a50de027328216cf41e0611c4
+      platform: linux/riscv64
+    - digest: sha256:351387295e68f7f676a9ecfd067c4f9354f17b55901a3109f0fb715287fae75d
+      platform: linux/s390x
+    - digest: sha256:0e5deb169734626d23dc714a773bcad5157be0f8fb12617b27f29a386699c4a3
+      platform: unknown/unknown
+    - digest: sha256:11aa2ac517e50febc9964f43819e143dbbde49b3a9f196fe5e1b3426dbc57721
+      platform: unknown/unknown
+    - digest: sha256:4242809ebadacee5d5c2d06eb26ff729c9aa941efa65a7b559b6b469855308ce
+      platform: unknown/unknown
+    - digest: sha256:47252149c969645b571164f96c6f1d0ee18d135512f05ac063caf25d479dd009
+      platform: unknown/unknown
+    - digest: sha256:6c05ea273689c2e603fb46ecda3b498f7dc3ba1d06b0ff8d5845f68e4d1d5048
+      platform: unknown/unknown
+    - digest: sha256:7b98fcf5441703fd635c6b1fb84d7669c77202898da5dd6b57a52272f314dac1
+      platform: unknown/unknown
+    - digest: sha256:c2806eb015567383d852d0349e09d11e2388b9cdcfac766d50cb457a164c3b76
+      platform: unknown/unknown
+    - digest: sha256:f59174c9b37a8c74610818350787ea34e5ae3721c3c24d26e3dacec01aac2c3a
+      platform: unknown/unknown
+  public.ecr.aws/docker/library/centos:centos7.9.2009:
+    source: public.ecr.aws/docker/library/centos:centos7.9.2009
+    upstream: public.ecr.aws/docker/library/centos@sha256:be65f488b7764ad3638f236b7b515b3678369a5124c47b8d32916d6487418ea4
+    mirror: ghcr.io/datadog/images-rb/mirror/public.ecr.aws/docker/library/centos@sha256:be65f488b7764ad3638f236b7b515b3678369a5124c47b8d32916d6487418ea4
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:8faead07bd1d5fdd17414a1759eae004da5daa9575a846f4730f44dec0f47843
+      platform: linux/386
+    - digest: sha256:dead07b4d8ed7e29e98de0f4504d87e8880d4347859d839686a31da35a3b532f
+      platform: linux/amd64
+    - digest: sha256:6887440ab977f751d6675157b73e42428d8ac05cf244c5d09ba036cc22d40d13
+      platform: linux/arm/v7
+    - digest: sha256:73f11afcbb50d8bc70eab9f0850b3fa30e61a419bc48cf426e63527d14a8373b
+      platform: linux/arm64
+    - digest: sha256:b98bfc4a7094a98ed52d49f9558bb15a4cee9854f182d30085d459d4a55d2e03
+      platform: linux/ppc64le
+  public.ecr.aws/docker/library/debian:11:
+    source: public.ecr.aws/docker/library/debian:11
+    upstream: public.ecr.aws/docker/library/debian@sha256:6f519a81440354a85eb592c5f32109ab80605f6b892455983a6f618bf87fabe9
+    mirror: ghcr.io/datadog/images-rb/mirror/public.ecr.aws/docker/library/debian@sha256:6f519a81440354a85eb592c5f32109ab80605f6b892455983a6f618bf87fabe9
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:a59d9bcd08831a313c3b9c7eee7b77860f93b3bf3fc478106ac7de4c47be1c06
+      platform: linux/386
+    - digest: sha256:c0a2ad73611131275b0e9a2e7544cfe3725f4268d4085d8c6f61fdd55aef7917
+      platform: linux/amd64
+    - digest: sha256:4b3c19eb8c32a94f4ce27199b81199913a192877b69f638427e7b69e6e41abe0
+      platform: linux/arm/v7
+    - digest: sha256:32fc609441a9c8417b2bb5faa62a60afd6af19013e8e82fdeed5d08dc7ac1ad9
+      platform: linux/arm64
+    - digest: sha256:1b6062e4c2383a9e3956256f0b7d5940bbf5795be5b15d06b23c8fcf530cdded
+      platform: unknown/unknown
+    - digest: sha256:575b8f9f67099810528250c6494c06e66ef21261a192f4b78519ffc765ae7711
+      platform: unknown/unknown
+    - digest: sha256:ad688906f086033e8962deb67b03e0804913e173a1918371f100ece538e1a204
+      platform: unknown/unknown
+    - digest: sha256:ef1495a3c3e2854f9b2700bec8019065ec83720c7aaa35aad4579434e7dd0fe4
+      platform: unknown/unknown
+  public.ecr.aws/docker/library/debian:12:
+    source: public.ecr.aws/docker/library/debian:12
+    upstream: public.ecr.aws/docker/library/debian@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+    mirror: ghcr.io/datadog/images-rb/mirror/public.ecr.aws/docker/library/debian@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:51999f6fbeb655df97fdd9eb3c7a785a5596dee56790c7975c4aabc036c0d247
+      platform: linux/386
+    - digest: sha256:bcaa875e17c4f1b71b5713e1ae5ae9ae71d1c4613ddd356fce7a6f5c27b6a82e
+      platform: linux/amd64
+    - digest: sha256:646eebd6f4432a1028f4271162d04cc5ecd323edeb0249ec8aea7b919ae986ed
+      platform: linux/arm/v7
+    - digest: sha256:4184f9eb21de4caff3f5437c44cabdd00732da98610ea65135159cba2d9d31dc
+      platform: linux/arm64
+    - digest: sha256:7bd2e5f6881aae3ee0cab0b2807c630812d38bdf4f8a3f89470c2659a7cc0bf9
+      platform: linux/ppc64le
+    - digest: sha256:10abe8060b2feb345bb260f39b8c1a67914f4547da522ce92536a47d11e2d69c
+      platform: unknown/unknown
+    - digest: sha256:5b42288d6564d8f96d60f5fb284a5f3d08b05e62784a72f260fbed18a299917a
+      platform: unknown/unknown
+    - digest: sha256:8d8242d3e504332d05e6eee98a47e4b6612a1446785429d1638cd0e6ea69de21
+      platform: unknown/unknown
+    - digest: sha256:9b272a1534ac00491d1b4b26bc56e7446ef974b20ce9d7287fab707c8ef9c2f8
+      platform: unknown/unknown
+    - digest: sha256:aa0013387f721b49341ea2da721e7ffffc44b7bd183f12f58e9352ec704ce2d5
+      platform: unknown/unknown
+  public.ecr.aws/docker/library/debian:13:
+    source: public.ecr.aws/docker/library/debian:13
+    upstream: public.ecr.aws/docker/library/debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+    mirror: ghcr.io/datadog/images-rb/mirror/public.ecr.aws/docker/library/debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:8c4f4f1e5f055cbe52b31de749e301c92abcbb7c828becac6ed0c29e92a2f002
+      platform: linux/386
+    - digest: sha256:1c2fd3096624441883bc13fd646c376664b3ee8a990fde0f6246e567349512e9
+      platform: linux/amd64
+    - digest: sha256:ccf17a434e754c788ed3ecfcb8f3343144283a31fd01d6a22985968b9fb21ca5
+      platform: linux/arm/v5
+    - digest: sha256:888073fc781c376af2875d1a96a48bdfed6f12bcdc16c33b2e1225b390ccde3f
+      platform: linux/arm/v7
+    - digest: sha256:5f7804931eafcc35b5b18ed000c1858c88a5773ff78e1316e6bb6d10d0615fa0
+      platform: linux/arm64
+    - digest: sha256:34f08de92e3b5935a117276d9847a3c13cd210c3b81d5df3a2409a9fbc04473b
+      platform: linux/ppc64le
+    - digest: sha256:b6c24ce9faa50b8828926db069a0d71760cbb8448b026af3d250359bb90029ef
+      platform: linux/riscv64
+    - digest: sha256:83e775c5c877a66903d4cd464e396bd83a7db98074c132f295903d8680569c35
+      platform: linux/s390x
+    - digest: sha256:17271a0ebddc9dd8a83eb6aa93f00ed60e5f9ba7ea0a189e37b1f9ebbe7a2d6e
+      platform: unknown/unknown
+    - digest: sha256:3d569357ca361b312d6acf92e6e3f7305d9e651b69374eb7579b137ca7435d4b
+      platform: unknown/unknown
+    - digest: sha256:6aa82f399e9e2fc783619b990128bb9248017a831747f3a5a61bec3ebefb874d
+      platform: unknown/unknown
+    - digest: sha256:70640c79e7e0e1255aaa5834093c2118058d5ff38c87b9c16223038900d73683
+      platform: unknown/unknown
+    - digest: sha256:b60156db732759d2ca5aface04e69080812c3ccdac8e8489e1d21dbfd533a0b9
+      platform: unknown/unknown
+    - digest: sha256:d3e35fa4a149380f92d53220f04f11965119830e3d0e58b46a8a6d51427b382d
+      platform: unknown/unknown
+    - digest: sha256:dd0847123b4a1a1830d5116ab48255c5fa71369e7c7df647ba395d070a35336d
+      platform: unknown/unknown
+    - digest: sha256:e0e830ea88b90587cdf38a6dc8bd722edf9418937827746334af11ae29d1752d
+      platform: unknown/unknown
+  eclipse-temurin:8-jammy:
+    source: docker.io/library/eclipse-temurin:8-jammy
+    upstream: docker.io/library/eclipse-temurin@sha256:1875de38138b685e8fb03963db7a4bb1427c397c6eeb46f87e9e68ef427fa1b7
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/eclipse-temurin@sha256:1875de38138b685e8fb03963db7a4bb1427c397c6eeb46f87e9e68ef427fa1b7
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:27df9decca71e94a16a325f99884cb3735fc22ed05d20fb6b5a86c9626fe7b2b
+      platform: linux/amd64
+    - digest: sha256:87e16196754502374b54af0a52534e2b5aba958ebf5a7af29ebb2b31ce8077ee
+      platform: linux/arm/v7
+    - digest: sha256:73ed1af2267feb92a96fe6dd4b4a0e7e68c98593b79164fdcb94d4eb4a8a9447
+      platform: linux/arm64
+    - digest: sha256:47096cdbb81c1f13dd5ba559ddf622e97875d794f22d337135962adaba1082aa
+      platform: linux/ppc64le
+    - digest: sha256:11b29be63b2848b3e25360bc145611efaee62a465b03cd6d7091a549b8ee41b3
+      platform: unknown/unknown
+    - digest: sha256:6351a7359c20e7355ea343d72aefc4dbdc296cb263b0cbc14f2e89a9a21b3999
+      platform: unknown/unknown
+    - digest: sha256:957d1801a11bf341f8afa061d6c0ebbbcf463b16579bfdd5310bbcf3496fa045
+      platform: unknown/unknown
+    - digest: sha256:d4d6063189540027ba10e1e8a6352a5bb532ccbf5280a1e8cbb7e97bad0ddbd8
+      platform: unknown/unknown
+  eclipse-temurin:11-jammy:
+    source: docker.io/library/eclipse-temurin:11-jammy
+    upstream: docker.io/library/eclipse-temurin@sha256:fa06af5287b6a06f90151cc8f1cedd3572616bba9ce73c0adc9f0591f4a9dba8
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/eclipse-temurin@sha256:fa06af5287b6a06f90151cc8f1cedd3572616bba9ce73c0adc9f0591f4a9dba8
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:22549d73b72951c5513754c1f072b2b3e1293696e33f2a899a7fced5c8ab98ff
+      platform: linux/amd64
+    - digest: sha256:7ea0f59cfe538b80e9de89011143da06ae7f5209b6062926c65d9714e78347d6
+      platform: linux/arm/v7
+    - digest: sha256:ffd05cdb6de0abd8cf4b358a95b4184d01e491e445b52644cfeba162223a9c11
+      platform: linux/arm64
+    - digest: sha256:4803b879fa6bd75821fcf00c6c2d3e9effba179b2dc44bab8bad11710d6fe923
+      platform: linux/ppc64le
+    - digest: sha256:6cc6300ea899b876aa47b02fdbdbb773756c393bee5aace4e2059a27d01765af
+      platform: linux/s390x
+    - digest: sha256:0fd05ddc74411650c72a135b9ad1214d73a9b98a778d7fa49db62bc343b5179a
+      platform: unknown/unknown
+    - digest: sha256:5943dde9d86dc5bcd9429277456b9f067a1bb029e2f12e2cb1e69b181dc668dd
+      platform: unknown/unknown
+    - digest: sha256:b3020ede1dd764a8850b4a4c153a01e36715711d26f5fced794a3bbfc7beb2b7
+      platform: unknown/unknown
+    - digest: sha256:d8965c9e6c4a29f5ba542c902be3bc950d9380c38e4dc2840fd3b2df8222ac91
+      platform: unknown/unknown
+    - digest: sha256:e840f72bada88193a1e13e39761dd28c2d3ee2c90decc5b0a39981c7e4297d5d
+      platform: unknown/unknown
+  eclipse-temurin:22-jammy:
+    source: docker.io/library/eclipse-temurin:22-jammy
+    upstream: docker.io/library/eclipse-temurin@sha256:d8e6ba486df17bf758888d2b1b608133d1eedca8daf69d3fc6bf78d8be81e07e
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/eclipse-temurin@sha256:d8e6ba486df17bf758888d2b1b608133d1eedca8daf69d3fc6bf78d8be81e07e
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:51a01c283e948409830df6f9a7d16bff971a371eff75274c0941524803c8d445
+      platform: linux/amd64
+    - digest: sha256:006a9cad670ad7c023d43f7e5d90f34017855ccf5e715e973d2328831d49cde6
+      platform: linux/arm64
+    - digest: sha256:ab15dc6e5880919ea0cafb9764f28000561ded2482ec3fae0d4490eb274e9129
+      platform: linux/ppc64le
+    - digest: sha256:0d3535db335f3cc9309321757047acf422d7f38e2c2112bc0ee53231d0590f24
+      platform: linux/s390x
+  eclipse-temurin:22-jdk-alpine:
+    source: docker.io/library/eclipse-temurin:22-jdk-alpine
+    upstream: docker.io/library/eclipse-temurin@sha256:f412633b75c929e68fd83d36a3abd9104c778161b987e5088eab645b0e5af3f6
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/eclipse-temurin@sha256:f412633b75c929e68fd83d36a3abd9104c778161b987e5088eab645b0e5af3f6
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:4bbdd7904c4ef2ef7ce8667faedca80979af6832bd48d423eb00ba2f87dcf5e4
+      platform: linux/amd64
+    - digest: sha256:6d732d63e25c5e94ade6c4a3400c78978ce190339b7116c75220b79e8d577b4b
+      platform: linux/arm64
+  datadog/agent:
+    source: docker.io/datadog/agent:latest
+    upstream: docker.io/datadog/agent@sha256:a5f6622e5414351d36e23ee42ec9ffec40903c6425425e438bfac0d4986bd94b
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/datadog/agent@sha256:a5f6622e5414351d36e23ee42ec9ffec40903c6425425e438bfac0d4986bd94b
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:6c0747074a71f5ff960735521ea013fd1393d0994b890f045e2c261dc0ef62c5
+      platform: linux/amd64
+    - digest: sha256:8725f1539b2a5558c8ea136ea4310ef42649bcb4a5dbad12b97a660605f014e8
+      platform: linux/arm64
+    - digest: sha256:3870a04dde2abe0d987110ea8b228ee61a6b76a33f88b9cfb92d4c85186ce18e
+      platform: windows/amd64
+    - digest: sha256:5233c4833ca56fc15a113f6c499ac140b137b569b4a6e447c70aec0da22d62fb
+      platform: windows/amd64
+    - digest: sha256:bdc38717c63c1c8ed3e6e4cbf736a0516a6d1c86adaff91b84c05310d7f4859a
+      platform: windows/amd64
+  ghcr.io/datadog/dd-apm-test-agent/ddapm-test-agent:v1.12.0:
+    source: ghcr.io/datadog/dd-apm-test-agent/ddapm-test-agent:v1.12.0
+    upstream: ghcr.io/datadog/dd-apm-test-agent/ddapm-test-agent@sha256:4125c4c21c56860e7507f5d09f503a989e2179cb6ae1bea1e3c8cefcb96b63bc
+    mirror: ghcr.io/datadog/images-rb/mirror/ghcr.io/datadog/dd-apm-test-agent/ddapm-test-agent@sha256:4125c4c21c56860e7507f5d09f503a989e2179cb6ae1bea1e3c8cefcb96b63bc
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:64cfdef717003acfa1d60b327085b1725e4b106de58f61c6c824bac7d55345af
+      platform: linux/amd64
+    - digest: sha256:ad474027e8e078c02ab6850cab73c4843413ba191381fdbffcbbb3d21c545ff0
+      platform: linux/arm64
+  elasticsearch:8.19.11:
+    source: docker.io/library/elasticsearch:8.19.11
+    upstream: docker.io/library/elasticsearch@sha256:4866a92df947106b74e44d08b55ce4e99aeae8e074ecdc6dab67d2131773dccd
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/elasticsearch@sha256:4866a92df947106b74e44d08b55ce4e99aeae8e074ecdc6dab67d2131773dccd
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:ddef154765efe95d5f94e26f460ce604e20668cf67b1822943a156c1edf1455e
+      platform: linux/amd64
+    - digest: sha256:0621096ee58556ac5f46bef1a3c14d82f8743d78e61d53ab721672ee7df23596
+      platform: linux/arm64
+    - digest: sha256:a3cb8da1ffa0c6833a347628da874752d47473d7f901fe591ce188d6be403b49
+      platform: unknown/unknown
+    - digest: sha256:d01a2f7380fc6a83c7cc4157230e02713d00e41957348b74d5e68a08c1034e26
+      platform: unknown/unknown
+  memcached:1.5-alpine:
+    source: docker.io/library/memcached:1.5-alpine
+    upstream: docker.io/library/memcached@sha256:6627e971255440a1bd789ca709d8c6c767b98ad4ba0b29d49c7949ba3275cbf9
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/memcached@sha256:6627e971255440a1bd789ca709d8c6c767b98ad4ba0b29d49c7949ba3275cbf9
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:5c94c2a8ba3191ae09210c5ffd37a8074841e174230470a2a848ccee283d81f4
+      platform: linux/386
+    - digest: sha256:48cb7207e3d34871893fa1628f3a4984375153e9942facf82e25935b0a633c8a
+      platform: linux/amd64
+    - digest: sha256:2fff9fa21c0299da6be8603663dcf9aa70f47bd05d4a42c606c5fd0bbfb8c32c
+      platform: linux/arm/v6
+    - digest: sha256:acb69973eeacded7bbe400a1999b239c1cdb4e8072037deaf0c4400a3239ebcf
+      platform: linux/arm/v7
+    - digest: sha256:fab6966ea6418a38663d63aa904b4de729cdf51cd90c22a70ea4d234cb4b37a4
+      platform: linux/arm64
+    - digest: sha256:825643b8677a547314da92d2c935552c5a147773a8b87e1639b6a1ef81480f68
+      platform: linux/ppc64le
+    - digest: sha256:7295e677896a531ce8e2f171fde31f721618611720d4c911132736dbc45fa4d3
+      platform: linux/s390x
+  memcached:1.6-alpine:
+    source: docker.io/library/memcached:1.6-alpine
+    upstream: docker.io/library/memcached@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/memcached@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:4c54c27234f964e82afa70ef233386bca175418fe11fa196d99a37fc20c000f1
+      platform: linux/386
+    - digest: sha256:4c944bcaa0bb9b3462be90c840be51e2beba0c92a3626b251d2a1c263540f3a2
+      platform: linux/amd64
+    - digest: sha256:7502e4723afa080681acf2619c4302c7a142c2abe5023cb9cdff2f28d7dd38dc
+      platform: linux/arm/v6
+    - digest: sha256:1244fd416849493896dce424a9f38b4f9268ad2ce29826303fc2866946c33886
+      platform: linux/arm/v7
+    - digest: sha256:02841037d57f7461bcd7475d4ec76024b246c3d8c96ff4a36fa9b80c79ea0047
+      platform: linux/arm64
+    - digest: sha256:5351d0ad023225757af33c92504f03346d0c6f2d1723314122ab1c4dbdc91759
+      platform: linux/ppc64le
+    - digest: sha256:f81785598ebe1f06f64e487e888653182e2953b56c4fb98b4aac63dee06e7928
+      platform: linux/riscv64
+    - digest: sha256:42123d7db60920f16d1fb28d5355368b07c693e2b8e2942c3ca12643b0ac606d
+      platform: linux/s390x
+    - digest: sha256:02fbf47297a500b5d4b0d8f032687845628917fb51de1c288c2275d085c4c4ed
+      platform: unknown/unknown
+    - digest: sha256:04e0c7c448a5ba2b417da908cafc0ad98c56212df4590eba18414b2b22ce888b
+      platform: unknown/unknown
+    - digest: sha256:5770476f8fe9835505d6ada283ca892406ddb2245f14c7bd2484af32117c8279
+      platform: unknown/unknown
+    - digest: sha256:6cc0e22fa98461ae963edc998dcb8bed9bc90286e46090ec50d5d103661f5acd
+      platform: unknown/unknown
+    - digest: sha256:8aa32809190f9e5f6a8708d93f8af0c4a5cb562954c8b72916a506050b00738e
+      platform: unknown/unknown
+    - digest: sha256:d23d083eac7171b004e4eed0d432bcb4886d6a2736e75b98c2d7268f01a79212
+      platform: unknown/unknown
+    - digest: sha256:dee05b3303fae7dd4b5e86752df676c6edb3f4099b70547f3d97d2cb41a84e9b
+      platform: unknown/unknown
+    - digest: sha256:e820c615afc0992011235054ed6d5d07f39ff6b09969fa462dc9cbad2f491665
+      platform: unknown/unknown
+  mongo:3.6:
+    source: docker.io/library/mongo:3.6
+    upstream: docker.io/library/mongo@sha256:146c1fd999a660e697aac40bc6da842b005c7868232eb0b7d8996c8f3545b05d
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/mongo@sha256:146c1fd999a660e697aac40bc6da842b005c7868232eb0b7d8996c8f3545b05d
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:19c11a8f1064fd2bb713ef1270f79a742a184cd57d9bb922efdd2a8eca514af8
+      platform: linux/amd64
+    - digest: sha256:f9b01e368fd95a783a68471930a15c2494d525318ff65a1b408ff3e6bc83e3d4
+      platform: linux/arm64
+    - digest: sha256:bbb44a208559a1fad8f164e0bd97db2b9f4b699d6adfa01ba4f20b9ec60eb832
+      platform: windows/amd64
+    - digest: sha256:bc25ab206f79c4618ca23b8fb5f8b2710783ed6a5058f30e8f196a85f3f5c3fb
+      platform: windows/amd64
+  mongo:4.2:
+    source: docker.io/library/mongo:4.2
+    upstream: docker.io/library/mongo@sha256:699d652ed67423d689258bad7b316cf005dfbb82b334118ec306f049042f3717
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/mongo@sha256:699d652ed67423d689258bad7b316cf005dfbb82b334118ec306f049042f3717
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:e43605102083aca04677b02446d9289ef495b0e97251d298c9840abe1f0256a1
+      platform: linux/amd64
+    - digest: sha256:b7d03784e85c0ff38f499863a64ab07101d05fd7c2da76d6a6b1850bed2f5dee
+      platform: linux/arm64
+    - digest: sha256:e84b36f1569a41da2caca548ba81820e373979b7abbfd186e39818e3ec69dd1b
+      platform: windows/amd64
+    - digest: sha256:fcf93d53b2242584c8d31bed320e4e1cbe8aa62e0939d29af2d8af9da3ed2a4e
+      platform: windows/amd64
+  mongo:4.4:
+    source: docker.io/library/mongo:4.4
+    upstream: docker.io/library/mongo@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/mongo@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:7250955b2354cc6ad3548b428628e441e34625caa39dd64906e85adf369e1942
+      platform: linux/amd64
+    - digest: sha256:076c09c2b5f6105ce3a970621372f57bfc4f4e2c8b821a35bf5fd699f886bb95
+      platform: linux/arm64
+    - digest: sha256:5d62ee0d4448f5d70b77301ef3979cb3da0cc6c62f6205b3fc2b428dbe367602
+      platform: unknown/unknown
+    - digest: sha256:ee76fa09f27a7ce521ace665821fd8d5fb959d5d82581bbffaa6164cdeab3714
+      platform: unknown/unknown
+    - digest: sha256:35d380b8f8eee966f51b4906e819d82cf57b887b7b12ede33635039c418d4656
+      platform: windows/amd64
+    - digest: sha256:4713761b799f47f1254ec34aa077510b068318f8923af9c5e91eedd421b50851
+      platform: windows/amd64
+  mysql:8.0:
+    source: docker.io/library/mysql:8.0
+    upstream: docker.io/library/mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:62fb722c78b24245ddff1796a0fcee4a49cc5b87e0aaaf20c92d1da9e0a2497b
+      platform: linux/amd64
+    - digest: sha256:213bbfaf699693a40a20a12bb4342d2589a15a3dc7153db698eaed252a92458e
+      platform: linux/arm64
+    - digest: sha256:9b41c768826231fff8ecb98e1f440b5c1d424c969657458da2b82e85437ec0ed
+      platform: unknown/unknown
+    - digest: sha256:fed8ae184a51c4b7d9cc23dd38a0a1bed605380eb6f11e0f45dd08c2db084d0a
+      platform: unknown/unknown
+  opensearchproject/opensearch:2.8.0:
+    source: docker.io/opensearchproject/opensearch:2.8.0
+    upstream: docker.io/opensearchproject/opensearch@sha256:7d7f306996c0901956e0c413c817f4e249bd3d27c9c9ea6460bd7da88df73039
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/opensearchproject/opensearch@sha256:7d7f306996c0901956e0c413c817f4e249bd3d27c9c9ea6460bd7da88df73039
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:2f4eea75be490a76c50dfce98d746d56b7b416fd4ab8684cdd39a0091bc5f6d2
+      platform: linux/amd64
+    - digest: sha256:6d804d3bbbdb2be73aea75c4cff9d2cbe8f3e3d3e979674ead1e1fa0e16f704e
+      platform: linux/arm64
+  postgres:9.6:
+    source: docker.io/library/postgres:9.6
+    upstream: docker.io/library/postgres@sha256:caddd35b05cdd56c614ab1f674e63be778e0abdf54e71a7507ff3e28d4902698
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/postgres@sha256:caddd35b05cdd56c614ab1f674e63be778e0abdf54e71a7507ff3e28d4902698
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:9e98687f20074fc08e0f2a44103ff1a053bc8fbaacdc3180798742f4a1753171
+      platform: linux/386
+    - digest: sha256:15055f7b681334cbf0212b58e510148b1b23973639e3904260fb41fa0761a103
+      platform: linux/amd64
+    - digest: sha256:523db4407e00bbf8df7e358562c9f44e096772cea14b87675cf296b5dd5d634f
+      platform: linux/arm/v5
+    - digest: sha256:53750f6a2bbde3d849f4cef75f383a83de56af6b60f367080e311090643b2c16
+      platform: linux/arm/v7
+    - digest: sha256:decbf20be3383f2ba0cfcf67addd5b635d442b4739132e666ed407b6f98abfc6
+      platform: linux/arm64
+  redis:6.2:
+    source: docker.io/library/redis:6.2
+    upstream: docker.io/library/redis@sha256:25e5c748e65892d29c2682a0f42d3b12765f9406cbe8eabe7acdc569f4708542
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/redis@sha256:25e5c748e65892d29c2682a0f42d3b12765f9406cbe8eabe7acdc569f4708542
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:30402601f73e7d49d2b415eeaeca9738faf1ef463ad01863710d80da623ce5c4
+      platform: linux/386
+    - digest: sha256:3ca11d45e3d9521690938b1d708ff1ab2caaeffe0bef5f7848a9f20ad0f166e5
+      platform: linux/amd64
+    - digest: sha256:7ddcb86bf3fb21e092c5bb42574101567b2ba33949f8ca74d9167d7ce56912c6
+      platform: linux/arm/v7
+    - digest: sha256:26da5aa5fc95a66bc681f8aafccc2d8f1d136a1980b24550c4493948d70783c8
+      platform: linux/arm64
+    - digest: sha256:558ebece1c9d04994436ce7b679a541fb3e80cdb9dfa875eeb325496b3cda864
+      platform: linux/ppc64le
+    - digest: sha256:2382449541866de0f630201b51c7901d99711e7fac3e54e4b646f4ec5ace6b26
+      platform: unknown/unknown
+    - digest: sha256:2c7e4bfa077b0a1c4b4eeed828b599a850ae1b4226897001649c03418b7c0d65
+      platform: unknown/unknown
+    - digest: sha256:5783004ee07072e159d06b6093578b5412a724b4b75e153f35e9ee8fea53d5ad
+      platform: unknown/unknown
+    - digest: sha256:95c02b6655790923b10d451fd3c805f45fbf8c3faabd18b1ef894d1fa61f1c89
+      platform: unknown/unknown
+    - digest: sha256:f290ec2d5436d13f5ac2dae3693d3ecd248660a9d7c81eebce3e1d45ba029558
+      platform: unknown/unknown
+  redis:8:
+    source: docker.io/library/redis:8
+    upstream: docker.io/library/redis@sha256:388ac71aef2483ab383a2efe3dfc8bbb1f746339e5239382969b35070b73d00b
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/library/redis@sha256:388ac71aef2483ab383a2efe3dfc8bbb1f746339e5239382969b35070b73d00b
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:abdb8a1008e0d93dd72ec7ac1e59c20b94791dc48d62e7f20c904d066d6c9581
+      platform: linux/386
+    - digest: sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177
+      platform: linux/amd64
+    - digest: sha256:456a633569d8566b47368faac9d27091eb74e51962d805b78cf1858df0df303d
+      platform: linux/arm/v5
+    - digest: sha256:905c2bf4730e15a3a59d14b430991bf9a6594ffe4298f58a2a463fefdca959ef
+      platform: linux/arm/v7
+    - digest: sha256:a3bf4a09044b7d61c17a502b7d90497db2603fa85a7149097817f174c7d55c24
+      platform: linux/arm64
+    - digest: sha256:a90aa3c63f1e0d8771cfd0e5299f1700040adf256c1e5852a9b1c9c95a468c1a
+      platform: linux/ppc64le
+    - digest: sha256:bfa6ba86fe2f22eed9c9d9372b0e37f5f41d2be6daeae31b8f0ff63825db5f6c
+      platform: linux/riscv64
+    - digest: sha256:5e1ccc155891a78ce8063b672e5ad899e7dac860e1c0e8079fbbd72a66d221f2
+      platform: linux/s390x
+    - digest: sha256:4a5635249b73d3603d4ce78a9510b173b735c8f9582af32490bf975c9f14794b
+      platform: unknown/unknown
+    - digest: sha256:83b7f3a68c584d4638e6ae86d4109fd2d289a3e69b3abc8f1c147fb1fe5337bc
+      platform: unknown/unknown
+    - digest: sha256:8b09661764ae2c97ba1380ead97d105947df795eada936a3a3d29e211c3844eb
+      platform: unknown/unknown
+    - digest: sha256:923a55b1641849cb8b5670425c55e51a09af6ff5f1df05bc962430dd3f1a443b
+      platform: unknown/unknown
+    - digest: sha256:9f14c0b736f59d2e60fa0c860415052be2c49a072031eb2ccdfda6133e08cf9f
+      platform: unknown/unknown
+    - digest: sha256:cd7fbc43126a78844ca534f692bb9f3517ed6f3a71f11a5181ba8b05915332ba
+      platform: unknown/unknown
+    - digest: sha256:dee2775a50d45f7a821b522d9550daef1e958b2cb666c8b061d82de238c9c9a0
+      platform: unknown/unknown
+    - digest: sha256:e3237febd5122e8a386671b8a07eedbbf99fa0943d0f20c7b046a195ce995a59
+      platform: unknown/unknown
+  starburstdata/starburst-enterprise:482-e.7:
+    source: docker.io/starburstdata/starburst-enterprise:482-e.7
+    upstream: docker.io/starburstdata/starburst-enterprise@sha256:4ea8006b2ddb4a23c95d2669c10ad69c2b6813d81d892753f96e72fb69776741
+    mirror: ghcr.io/datadog/images-rb/mirror/docker.io/starburstdata/starburst-enterprise@sha256:4ea8006b2ddb4a23c95d2669c10ad69c2b6813d81d892753f96e72fb69776741
+    platforms:
+    - linux/amd64
+    - linux/arm64
+    manifests:
+    - digest: sha256:aad6ada8f9ac631893d1a8dd48ad545e2974f2a1ab5febb47ecc94fbada29604
+      platform: linux/amd64
+    - digest: sha256:ee47b80e356723c5b7d80e1961791a16c709447330a70698eb8093c7bb288c35
+      platform: linux/arm64
