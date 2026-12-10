@@ -13,6 +13,19 @@ both architectures, including GCC and Clang variants. These preservation
 builds retain their runtime versions with targeted compiler and libc
 portability fixes.
 
+## RubyGems and Bundler
+
+CRuby 3.2 and newer, and JRuby 10.0 and 10.1, pin RubyGems and Bundler to
+4.1.2. Older runtimes retain the latest compatible releases.
+
+TruffleRuby 40.0 and 40.1 pin Bundler to 4.1.2 but retain their bundled
+RubyGems, 4.0.6 and 4.0.20 respectively. TruffleRuby disables
+`gem update --system` because replacing its RubyGems is not fully supported;
+the command warns but exits successfully without updating.
+
+Image tests exercise gem packaging, installation, and activation, and
+Bundler installation and execution from cached archives and Git sources.
+
 ## AddressSanitizer
 
 CRuby 3.4, 4.0, and 4.1 have ASan builds for `x86_64` and `aarch64`. For each

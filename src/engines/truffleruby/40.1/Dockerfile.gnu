@@ -58,6 +58,9 @@ SHELL
 
 ENV PATH=/opt/truffleruby/bin:$PATH
 
+# TruffleRuby does not support replacing its bundled RubyGems.
+RUN gem install bundler:4.1.2 --no-document
+
 COPY <<GEMRC /opt/truffleruby/etc/gemrc
 install: --no-document
 update: --no-document
