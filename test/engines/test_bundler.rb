@@ -46,7 +46,8 @@ class TestBundler < Minitest::Test
 
   def assert_command(command)
     cleaner = Bundler.respond_to?(:with_unbundled_env) ? :with_unbundled_env : :with_clean_env
-    output = Bundler.send(cleaner) { `#{command} 2>&1` }
+    # Clear it in the shell: JRuby 9.2 on musl can retain the parent's RUBYOPT.
+    output = Bundler.send(cleaner) { `export RUBYOPT=; #{command} 2>&1` }
 
     assert_predicate($?, :success?, "#{command}\n#{output}")
   end
