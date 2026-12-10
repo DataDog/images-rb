@@ -14,7 +14,8 @@ class TestGit < Minitest::Test
   def test_bundler_git_source
     Dir.mktmpdir("git-source") do |dir|
       dep = File.join(dir, "dep")
-      FileUtils.mkdir_p(dep)
+      FileUtils.mkdir_p(File.join(dep, "lib"))
+      File.open(File.join(dep, "lib", "dep.rb"), "w") { |file| file.puts("DEP_VERSION = '0.1.0'") }
       File.open(File.join(dep, "dep.gemspec"), "w") do |file|
         file.write(<<-RUBY)
           Gem::Specification.new do |s|
@@ -22,7 +23,7 @@ class TestGit < Minitest::Test
             s.version = "0.1.0"
             s.summary = "dep"
             s.authors = ["dep"]
-            s.files = []
+            s.files = ["lib/dep.rb"]
           end
         RUBY
       end
@@ -35,6 +36,7 @@ class TestGit < Minitest::Test
 
       # Bundler 4 runs Git as `git -C <dir>`, which needs Git 1.8.5 or later.
       assert_command("cd #{app} && BUNDLE_GEMFILE=#{app}/Gemfile BUNDLE_PATH=#{dir}/bundle bundle install")
+      assert_command("cd #{app} && BUNDLE_GEMFILE=#{app}/Gemfile BUNDLE_PATH=#{dir}/bundle bundle exec ruby -e 'require \"dep\"; abort unless DEP_VERSION == \"0.1.0\"'")
     end
   end
 

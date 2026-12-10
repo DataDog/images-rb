@@ -175,8 +175,8 @@ rm -rf /usr/src/ruby
 
 if dpkg -l ruby 2>/dev/null | grep -q '^ii'; then exit 1; fi
 
-gem update --system 4.0.19
-gem install bundler --version 4.0.19
+gem update --system 4.1.2
+gem install bundler --version 4.1.2
 
 ruby --version
 gem --version

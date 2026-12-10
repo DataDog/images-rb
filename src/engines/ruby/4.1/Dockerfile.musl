@@ -105,8 +105,8 @@ rm -r /usr/src/ruby
 # verify ruby is not installed via apk
 if apk info -e ruby 2>/dev/null; then exit 1; fi
 
-gem update --system 4.0.19
-gem install bundler --version 4.0.19
+gem update --system 4.1.2
+gem install bundler --version 4.1.2
 
 # Preserve shared libraries before removing the build toolchain.
 runDeps="$( \
