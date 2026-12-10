@@ -33,18 +33,18 @@ RUN sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen && locale-gen
 RUN ln -sf /usr/share/zoneinfo/Etc/UTC /etc/localtime
 ENV LANG=en_US.UTF-8 \
     LANGUAGE=en_US:en \
-    TRUFFLERUBY_VERSION=40.1.0
+    TRUFFLERUBY_VERSION=40.1.1
 
 RUN <<SHELL
 set -eux
 case "$(uname -m)" in
     x86_64)
         arch=amd64
-        sha256=887bb678d6e45386d4590baf5080ae076f70df9b8fd654ab8dbdead16589e060
+        sha256=871524186b5e599a010ec517d80912cdbd138f3cc26509764bff7c43aadd70e6
         ;;
     aarch64)
         arch=aarch64
-        sha256=2e83f1f846191dc2732c8f3a480cd63c4a5f5c0fc919444088fcca796deba67f
+        sha256=7022ad63f541446a94df5c4a8c3147107c564f3c2be78b000666db042aa6b0df
         ;;
     *) exit 1 ;;
 esac
